@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Nataraj Roofing: Company profile, mission, vision, and achievements.">
+  <meta name="keywords" content="about, company, mission, vision, nataraj roofing">
+  <meta name="author" content="Nataraj Roofing">
+  <title>About Us | Nataraj Roofing</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <!-- Header -->
+  <header class="sticky top-0 bg-white shadow z-50">
+    <div class="container mx-auto flex justify-between items-center py-4 px-6">
+      <div class="flex items-center">
+        <img src="nt logo.jpg" alt="Nataraj Roofing Logo" class="h-20 rounded-full shadow-lg mr-2">
+        <span class="text-2xl font-bold text-blue-800 ml-2">Nataraj Roofing</span>
+      </div>
+      <nav class="hidden md:flex space-x-8 font-semibold">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="text-blue-700 font-bold">About</a>
+        <a href="products.html">Products</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="media.html">Media</a>
+        <a href="accessories.html">Accessories</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="contact.html#quote" class="ml-4 px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-800 transition">Get Quote</a>
+    </div>
+  </header>
+  <!-- Owner & Chairman Banner -->
+  <section class="bg-white pt-8">
+    <div class="container mx-auto px-4 md:px-0">
+      <div id="owner-banner" class="relative flex flex-col md:flex-row items-center bg-white rounded-xl shadow-lg p-8 mb-10 z-20">
+        <img src="nt logo.jpg" alt="Nataraj Roofing Logo" class="w-56 h-56 rounded-full object-cover border-4 border-blue-800 mb-6 md:mb-0 md:mr-10 shadow-xl bg-white bg-opacity-80">
+        <div>
+          <h3 class="text-2xl font-bold text-blue-900 mb-2">Mr. Bansal</h3>
+          <p class="text-gray-700 mb-2">Owner & Chairman</p>
+          <p class="text-gray-700">Mr. Bansal is the visionary owner and chairman of Nataraj Roofing. With over 30 years of experience in the steel and manufacturing industry, he has led the company to new heights of innovation and customer trust. His leadership and commitment to quality have been the foundation of the company's success and reputation in the market.</p>
+        </div>
+      </div>
+      <!-- Director Card: Always visible, scrolls with content -->
+      <div class="flex flex-col md:flex-row items-center bg-white rounded-xl shadow-lg p-8 mb-10 z-20">
+        <img src="nt logo.jpg" alt="Nataraj Roofing Logo" class="w-40 h-40 rounded-full object-cover border-4 border-blue-800 mb-6 md:mb-0 md:mr-10">
+        <div>
+          <h3 class="text-xl font-bold text-blue-900 mb-2">Pawan Bansal</h3>
+          <p class="text-gray-700 mb-2">Director</p>
+          <p class="text-gray-700">Pawan Bansal has played a key role in making Nataraj Roofing a trusted name in the roofing and wire products industry. We offer a wide range of products including CRCA, Galvanized, Plain, Galvanized Corrugated sheet, PPGI coils, Profile sheet, Roofing Accessories, Binding Wire, G.I. Wire, Barbed wire, Chain link, and weld mesh Jali.<br><br>We take pride in our experienced team, modern infrastructure, and a strong presence across Rajasthan and beyond.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Sticky Background Image (initially hidden, only shows after banner scrolls out) -->
+    <img id="chairman-bg-sticky" src="nt logo.jpg" alt="Nataraj Roofing Logo" class="fixed top-0 left-0 w-full h-full object-cover opacity-0 pointer-events-none z-0 transition-opacity duration-700" style="max-height:100vh;">
+  </section>
+  <script>
+    // Show sticky background image only after banner is out of view
+    document.addEventListener('DOMContentLoaded', function() {
+      var banner = document.getElementById('owner-banner');
+      var bgImg = document.getElementById('chairman-bg-sticky');
+      var footer = document.querySelector('footer');
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) {
+            bgImg.classList.add('opacity-30');
+            bgImg.classList.remove('opacity-0');
+          } else {
+            bgImg.classList.remove('opacity-30');
+            bgImg.classList.add('opacity-0');
+          }
+        });
+      }, { threshold: 0 });
+      if(banner) observer.observe(banner);
+
+      // Hide sticky bg image when footer is visible
+      var footerObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            bgImg.style.display = 'none';
+          } else {
+            bgImg.style.display = '';
+          }
+        });
+      }, { threshold: 0 });
+      if(footer) footerObserver.observe(footer);
+    });
+  </script>
+  <!-- Floating WhatsApp Chat Button (draggable) -->
+  <a id="whatsapp-float" href="https://wa.me/+918824900826" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-lg transition cursor-move" target="_blank" aria-label="Chat on WhatsApp" style="user-select:none;">
+    <i class="fab fa-whatsapp text-3xl"></i>
+  </a>
+  <script>
+    const btn = document.getElementById('whatsapp-float');
+    let isDragging = false, offsetX = 0, offsetY = 0;
+    btn.addEventListener('mousedown', function(e) {
+      isDragging = true;
+      offsetX = e.clientX - btn.getBoundingClientRect().left;
+      offsetY = e.clientY - btn.getBoundingClientRect().top;
+      btn.style.transition = 'none';
+    });
+    document.addEventListener('mousemove', function(e) {
+      if (isDragging) {
+        btn.style.left = (e.clientX - offsetX) + 'px';
+        btn.style.top = (e.clientY - offsetY) + 'px';
+        btn.style.right = 'auto';
+        btn.style.bottom = 'auto';
+        btn.style.position = 'fixed';
+      }
+    });
+    document.addEventListener('mouseup', function() {
+      isDragging = false;
+      btn.style.transition = '';
+    });
+    btn.addEventListener('touchstart', function(e) {
+      isDragging = true;
+      const touch = e.touches[0];
+      offsetX = touch.clientX - btn.getBoundingClientRect().left;
+      offsetY = touch.clientY - btn.getBoundingClientRect().top;
+      btn.style.transition = 'none';
+    });
+    document.addEventListener('touchmove', function(e) {
+      if (isDragging) {
+        const touch = e.touches[0];
+        btn.style.left = (touch.clientX - offsetX) + 'px';
+        btn.style.top = (touch.clientY - offsetY) + 'px';
+        btn.style.right = 'auto';
+        btn.style.bottom = 'auto';
+        btn.style.position = 'fixed';
+      }
+    });
+    document.addEventListener('touchend', function() {
+      isDragging = false;
+      btn.style.transition = '';
+    });
+  </script>
+  <!-- Rest of About Page Structured Content -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 md:px-0">
+      <!-- Vision & Mission -->
+      <div class="grid md:grid-cols-2 gap-12 mb-16">
+        <div class="bg-blue-50 rounded-xl shadow p-8 flex flex-col justify-center">
+          <h2 class="text-2xl font-bold text-blue-800 mb-2">Our Vision</h2>
+          <p class="text-gray-800">To be the leading roofing and wire products company in India, known for innovation, reliability, and excellence.</p>
+        </div>
+        <div class="bg-blue-50 rounded-xl shadow p-8 flex flex-col justify-center">
+          <h2 class="text-2xl font-bold text-blue-800 mb-2">Our Mission</h2>
+          <p class="text-gray-800">To provide the best quality roofing and wire products with a focus on durability, affordability, and customer satisfaction.</p>
+        </div>
+      </div>
+      <!-- Our History Timeline -->
+      <h2 class="text-3xl font-bold text-center text-blue-900 mb-12">Our History</h2>
+      <div class="relative max-w-3xl mx-auto mb-16">
+        <div class="absolute left-1/2 top-0 w-1 bg-blue-800 h-full -translate-x-1/2 z-0"></div>
+        <div class="relative z-10 flex flex-col gap-16">
+          <!-- 1998 -->
+          <div class="flex md:flex-row flex-col items-center md:items-start md:justify-start">
+            <div class="md:w-1/2 md:pr-8 flex justify-end md:order-1 order-2"></div>
+            <div class="flex flex-col items-center md:order-2 order-1">
+              <div class="bg-blue-800 text-white font-bold rounded-full px-6 py-2 shadow-lg text-lg mb-2 border-4 border-white">1998</div>
+              <div class="w-2 h-2 bg-blue-800 rounded-full"></div>
+            </div>
+            <div class="md:w-1/2 md:pl-8 w-full md:order-3 order-3">
+              <div class="bg-white rounded-xl shadow-lg p-6 md:ml-0 ml-4">
+                <div class="font-bold text-blue-900 text-lg mb-1">Foundation</div>
+                <div class="text-gray-700">Our journey began with a commitment to excellence.</div>
+              </div>
+            </div>
+          </div>
+          <!-- 2005 -->
+          <div class="flex md:flex-row flex-col items-center md:items-start md:justify-start">
+            <div class="md:w-1/2 md:pr-8 w-full md:order-1 order-3 flex justify-end">
+              <div class="bg-white rounded-xl shadow-lg p-6 md:mr-0 mr-4">
+                <div class="font-bold text-blue-900 text-lg mb-1">Expansion</div>
+                <div class="text-gray-700">Added new machinery and extended operations.</div>
+              </div>
+            </div>
+            <div class="flex flex-col items-center md:order-2 order-1">
+              <div class="bg-blue-800 text-white font-bold rounded-full px-6 py-2 shadow-lg text-lg mb-2 border-4 border-white">2005</div>
+              <div class="w-2 h-2 bg-blue-800 rounded-full"></div>
+            </div>
+            <div class="md:w-1/2 md:pl-8 flex justify-start md:order-3 order-2"></div>
+          </div>
+          <!-- 2012 -->
+          <div class="flex md:flex-row flex-col items-center md:items-start md:justify-start">
+            <div class="md:w-1/2 md:pr-8 flex justify-end md:order-1 order-2"></div>
+            <div class="flex flex-col items-center md:order-2 order-1">
+              <div class="bg-blue-800 text-white font-bold rounded-full px-6 py-2 shadow-lg text-lg mb-2 border-4 border-white">2012</div>
+              <div class="w-2 h-2 bg-blue-800 rounded-full"></div>
+            </div>
+            <div class="md:w-1/2 md:pl-8 w-full md:order-3 order-3">
+              <div class="bg-white rounded-xl shadow-lg p-6 md:ml-0 ml-4">
+                <div class="font-bold text-blue-900 text-lg mb-1">Recognition</div>
+                <div class="text-gray-700">Won the National Manufacturing Excellence Award.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Awards & Recognition -->
+      <h2 class="text-3xl font-bold text-center text-blue-900 mb-8">Awards & Recognition</h2>
+      <div class="max-w-2xl mx-auto bg-blue-50 rounded-xl shadow p-8 text-center">
+        <div class="flex justify-center mb-4">
+          <i class="fa-solid fa-trophy text-yellow-500 text-4xl"></i>
+        </div>
+        <div class="font-bold text-blue-900 text-lg mb-2">National Manufacturing Excellence Award</div>
+        <div class="text-gray-700 mb-2">Received in 2012 for outstanding performance and innovation in the manufacturing sector.</div>
+        <div class="font-bold text-blue-900 text-lg mb-2">Best Roofing Supplier 2022</div>
+        <div class="text-gray-700">Awarded for quality, reliability, and customer satisfaction in the roofing industry.</div>
+      </div>
+    </div>
+  </section>
+  <!-- Mini Footer with Social & Quick Links -->
+  <div class="w-full bg-sky-200 backdrop-blur-lg border-t border-blue-200 py-2 flex flex-col md:flex-row items-center justify-center px-4 md:px-0">
+    <div class="flex flex-col md:flex-row items-center w-full justify-center">
+      <div class="grid grid-cols-3 md:grid-cols-5 gap-4">
+        <a href="https://instagram.com/natarajroofing" target="_blank" aria-label="Instagram" class="bg-white/10 backdrop-blur-lg rounded-xl shadow-lg flex items-center justify-center p-3 hover:scale-110 hover:shadow-pink-400 transition-all border border-pink-400/40" style="box-shadow: 0 4px 16px 0 #ec4899, 0 2px 8px rgba(0,0,0,0.08);">
+          <i class="fab fa-instagram text-pink-500 text-2xl"></i>
+        </a>
+        <a href="https://facebook.com/natarajroofing" target="_blank" aria-label="Facebook" class="bg-white/10 backdrop-blur-lg rounded-xl shadow-lg flex items-center justify-center p-3 hover:scale-110 hover:shadow-blue-400 transition-all border border-blue-400/40" style="box-shadow: 0 4px 16px 0 #3b82f6, 0 2px 8px rgba(0,0,0,0.08);">
+          <i class="fab fa-facebook text-blue-600 text-2xl"></i>
+        </a>
+        <a href="https://youtube.com/@natarajroofiing01?si=lPsLVGbCFzP1H5Vl" target="_blank" aria-label="YouTube" class="bg-white/10 backdrop-blur-lg rounded-xl shadow-lg flex items-center justify-center p-3 hover:scale-110 hover:shadow-red-400 transition-all border border-red-400/40" style="box-shadow: 0 4px 16px 0 #ef4444, 0 2px 8px rgba(0,0,0,0.08);">
+          <i class="fab fa-youtube text-red-600 text-2xl"></i>
+        </a>
+        <a href="https://linkedin.com/company/natarajroofing" target="_blank" aria-label="LinkedIn" class="bg-white/10 backdrop-blur-lg rounded-xl shadow-lg flex items-center justify-center p-3 hover:scale-110 hover:shadow-blue-800 transition-all border border-blue-800/40" style="box-shadow: 0 4px 16px 0 #1e40af, 0 2px 8px rgba(0,0,0,0.08);">
+          <i class="fab fa-linkedin text-blue-800 text-2xl"></i>
+        </a>
+        <a href="#" target="_blank" aria-label="X" class="bg-white/10 backdrop-blur-lg rounded-xl shadow-lg flex items-center justify-center p-3 hover:scale-110 hover:shadow-sky-400 transition-all border border-sky-400/40" style="box-shadow: 0 4px 16px 0 #0ea5e9, 0 2px 8px rgba(0,0,0,0.08);">
+          <i class="fab fa-x-twitter text-sky-400 text-2xl"></i>
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-3 justify-center text-blue-900 font-semibold text-sm ml-4 mt-4 md:mt-0 items-center">
+        <a href="index.html" class="hover:underline">Home</a>
+        <a href="about.html" class="hover:underline">About</a>
+        <!-- Products Dropdown -->
+        <div class="relative group">
+          <button id="products-menu-btn" class="flex items-center hover:underline focus:outline-none">
+            <span>Products</span>
+            <i class="fas fa-chevron-down text-xs ml-1"></i>
+          </button>
+          <div id="products-menu" class="hidden absolute left-0 bottom-full mb-2 w-56 bg-blue-600 backdrop-blur-xl rounded-xl shadow-lg border border-blue-200 z-50 py-2 max-h-80 overflow-y-auto">
+            <a href="product-roofing.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 rounded-t-xl transition">Roofing Sheets</a>
+            <a href="product-gc-sheet.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">GC Sheet</a>
+            <a href="product-gp-coil.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">GP Coil</a>
+            <a href="product-hr-coil.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">HR Coil</a>
+            <a href="product-base-plate.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">Base Plate</a>
+            <a href="product-wire-product.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">Wire Product</a>
+            <a href="product-air-ventilator.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">Air Ventilator</a>
+            <a href="product-self-drilling-screw.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">Self Drilling Screw</a>
+            <a href="product-bamboo-tile-profile.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">Bamboo Tile Profile</a>
+            <a href="product-tile-profile.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">Tile Profile</a>
+            <a href="product-bgl.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">BGL Sheet</a>
+            <a href="product-cz-purline.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">CZ Purline</a>
+            <a href="product-deck-profile.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">Deck Profile</a>
+            <a href="product-liner-profile.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">Liner Profile</a>
+            <a href="product-machine-pipe.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">Machine Pipe</a>
+            <a href="product-colour-coated.html" class="block px-4 py-3 font-bold text-white text-base border-b border-blue-400 hover:bg-blue-700 transition">Colour Coated Steel</a>
+            <a href="product-cold-rolled.html" class="block px-4 py-3 font-bold text-white text-base hover:bg-blue-700 rounded-b-xl transition">Cold Rolled Steel</a>
+          </div>
+        </div>
+        <a href="gallery.html" class="hover:underline">Gallery</a>
+        <a href="media.html" class="hover:underline">Media</a>
+        <a href="accessories.html" class="hover:underline">Accessories</a>
+        <a href="contact.html" class="hover:underline">Contact</a>
+      </div>
+    </div>
+  </div>
+  <!-- Main Footer -->
+  <footer class="bg-blue-900 text-white py-3">
+    <div class="container mx-auto flex flex-col items-center justify-center px-4 md:px-0">
+      <div class="text-sm text-center">&copy; 2025 Nataraj Roofing. All rights reserved.</div>
+    </div>
+  </footer>
+  
+  <script>
+    // Products slide-down menu logic (attached to Products quick link)
+    const productsBtn = document.getElementById('products-menu-btn');
+    const productsMenu = document.getElementById('products-menu');
+    if (productsBtn && productsMenu) {
+      productsBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        productsMenu.classList.toggle('hidden');
+      });
+      // Hide menu when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!productsBtn.contains(e.target) && !productsMenu.contains(e.target)) {
+          productsMenu.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+</html> 
